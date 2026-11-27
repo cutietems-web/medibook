@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="doctor">
+
+  <div class="dashboard">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Doctor Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Doctor navigation">
+        <a href="doctor-dashboard.html" class="active">Dashboard</a>
+        <a href="doctor-dashboard.html#schedule">Schedule</a>
+        <a href="doctor-dashboard.html#appointments">Appointments</a>
+        <a href="doctor-dashboard.html#availability">Availability</a>
+        <a href="doctor-dashboard.html#profile">My Profile</a>
+        <a href="doctor-settings.html">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+
+    <main class="main" id="doctor-dashboard">
+      <div class="page-head">
+        <div>
+          <h1 id="welcome-title">Welcome back</h1>
+          <p class="meta" id="welcome-date"></p>
+        </div>
+        <a class="btn btn-green btn-sm" href="#availability">Set Availability</a>
+      </div>
+      <p class="notice" id="page-notice" role="status"></p>
+
+      <!-- Doctor profile -->
+      <section id="profile" class="card profile-card">
+        <div class="avatar" id="profile-avatar">—</div>
+        <div>
+          <h2 class="mt-0" id="profile-name">—</h2>
+          <p><span class="specialty" id="profile-specialty">—</span> · <span class="tag">Available today</span></p>
+          <p class="meta" id="profile-meta">—</p>
+          <p><strong>Consultation:</strong> <span id="profile-fee">—</span> per visit · ★ <span id="profile-rating">—</span> rating</p>
+          <p class="meta"><strong>Available:</strong> <span id="profile-available">—</span></p>
+          <p class="meta"><strong>Contact:</strong> <span id="profile-email">—</span></p>
+        </div>
+      </section>
+
+      <!-- Appointment statistics — counted from your own appointments -->
+      <section class="overview" aria-label="Appointment statistics">
+        <div class="card"><div class="num" id="stat-total">0</div><div class="label">Total Appointments</div></div>
+        <div class="card green"><div class="num" id="stat-today">0</div><div class="label">Today's Appointments</div></div>
+        <div class="card"><div class="num" id="stat-pending">0</div><div class="label">Pending Appointments</div></div>
+        <div class="card green"><div class="num" id="stat-completed">0</div><div class="label">Completed Appointments</div></div>
+      </section>
+
+      <!-- Appointment schedule / calendar -->
+      <h2 id="schedule">Appointment Schedule — This Week</h2>
+      <div class="week-calendar" id="week-calendar"></div>
+
+      <!-- Patient appointment list -->
+      <h2 id="appointments">Patient Appointments</h2>
+      <p class="meta">Only appointments assigned to you are shown here. Accepting, rejecting or completing one updates it in LocalStorage straight away, so the patient sees the change.</p>
+      <div id="appointment-list"></div>
+      <div class="card hidden mt-16" id="appointment-details"></div>
+
+      <!-- Set available days and time slots -->
+      <h2 id="availability">Set Availability</h2>
+      <div class="card">
+        <form id="availability-form">
+          <div class="field">
+            <label>Working days</label>
+            <div class="role-picker" id="avail-days">
+              <label><input type="checkbox" name="day" value="Monday"> Monday</label>
+              <label><input type="checkbox" name="day" value="Tuesday"> Tuesday</label>
+              <label><input type="checkbox" name="day" value="Wednesday"> Wednesday</label>
+              <label><input type="checkbox" name="day" value="Thursday"> Thursday</label>
+              <label><input type="checkbox" name="day" value="Friday"> Friday</label>
+              <label><input type="checkbox" name="day" value="Saturday"> Saturday</label>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="avail-start">Start time</label>
+              <input type="time" id="avail-start" value="09:00">
+            </div>
+            <div class="field">
+              <label for="avail-end">End time</label>
+              <input type="time" id="avail-end" value="16:00">
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Availability</button>
+        </form>
+      </div>
+
+      <!-- Edit profile and consultation fee -->
+      <h2>Update Profile</h2>
+      <div class="card card-medium">
+        <form id="profile-form">
+          <div class="field">
+            <label for="profile-name-input">Full name</label>
+            <input type="text" id="profile-name-input" placeholder="Adaeze Okafor">
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="profile-specialty-input">Specialty</label>
+              <input type="text" id="profile-specialty-input" placeholder="Cardiologist">
+            </div>
+            <div class="field">
+              <label for="profile-fee-input">Consultation fee (₦)</label>
+              <input type="number" id="profile-fee-input" min="0" step="500" placeholder="25000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="profile-location-input">Hospital / clinic</label>
+            <input type="text" id="profile-location-input" placeholder="Lagos General Hospital">
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="profile-experience-input">Experience</label>
+              <input type="text" id="profile-experience-input" placeholder="12 years experience">
+            </div>
+            <div class="field">
+              <label for="profile-email-input">Email</label>
+              <input type="email" id="profile-email-input" placeholder="you@medibook.test">
+            </div>
+          </div>
+          <button class="btn btn-green" type="submit">Save Profile</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

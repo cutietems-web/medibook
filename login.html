@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#doctors">Doctors</a>
+        <a href="login.html" class="active">Login</a>
+        <a href="register.html">Register</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to your MediBook account.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <p class="text-right mt-neg8"><a href="#" data-placeholder="Password reset">Forgot password?</a></p>
+        <button class="btn btn-primary btn-block" type="submit">Login</button>
+        <p class="notice" id="form-notice" role="status"></p>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <a href="register.html">Register</a></p>
+
+      <div class="demo-links">
+        <p><strong>Demo accounts</strong> — click one to fill the login form. Password for all demo accounts: <strong>Demo123!</strong></p>
+        <div id="demo-accounts"></div>
+        <p class="meta mt-12">School demo only: LocalStorage login is not secure. Passwords are stored in plain text in this browser — never use it for real patient data.</p>
+        <button class="btn btn-outline btn-sm" type="button" data-reset-demo>Reset demo data</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

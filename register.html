@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#doctors">Doctors</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="active">Register</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="login.html">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="sub">Join MediBook as a patient or doctor.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" name="full-name" placeholder="e.g. Temitope Faith" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
+          <p class="meta mt-4">At least 8 characters.</p>
+        </div>
+        <div class="field">
+          <label for="confirm-password">Confirm password</label>
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="Repeat your password" required>
+        </div>
+        <div class="field">
+          <label>Role</label>
+          <div class="role-picker">
+            <label><input type="radio" name="role" value="patient" checked> Patient</label>
+            <label><input type="radio" name="role" value="doctor"> Doctor</label>
+          </div>
+        </div>
+        <p class="meta">Admin accounts are not created through public signup. Admin access is set up separately in a later phase.</p>
+        <button class="btn btn-green btn-block" type="submit">Create Account</button>
+        <p class="notice" id="form-notice" role="status"></p>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

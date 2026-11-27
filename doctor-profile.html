@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Profile — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="patient-browse.html">Browse Doctors</a>
+        <a href="patient-dashboard.html">Patient Dashboard</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="patient-browse.html">Back to Doctors</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <p><a href="patient-browse.html">← Back to Browse Doctors</a></p>
+      <p class="notice" id="page-notice" role="status"></p>
+      <section class="card profile-card" id="doctor-profile">
+        <div class="avatar" id="profile-avatar">AO</div>
+        <div>
+          <h1 id="profile-name" class="mb-4">Dr. Adaeze Okafor</h1>
+          <p><span class="specialty" id="profile-specialty">Cardiologist</span> · <span class="tag">Available</span></p>
+          <p class="meta" id="profile-meta">12 years experience · Lagos General Hospital</p>
+          <p><strong>Consultation fee:</strong> <span id="profile-fee">₦25,000</span> · <strong>Rating:</strong> ★ <span id="profile-rating">4.9</span></p>
+          <p><strong>Available schedule:</strong> <span id="profile-schedule">Mon – Fri, 9:00 AM – 4:00 PM</span></p>
+          <p class="meta">Consultations last 30 minutes. Bring your previous test results and a list of medicines you take.</p>
+          <a class="btn btn-green" id="profile-book" href="patient-browse.html">Book Appointment</a>
+        </div>
+      </section>
+      <section class="card mt-20">
+        <h2>Available days and times</h2>
+        <div class="slot-list" id="profile-slots"></div>
+        <p class="meta mt-16 mb-0">Choose a date on the booking page to see the free 30-minute slots for that day.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span><strong>MediBook</strong> — Doctor Appointment Booking System</span>
+      <span>Phase 1 preview · Frontend design only</span>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

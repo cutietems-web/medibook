@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Doctors — Admin — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Admin Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Admin navigation">
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-doctors.html" class="active">Manage Doctors</a>
+        <a href="admin-patients.html">Manage Patients</a>
+        <a href="admin-appointments.html">Manage Appointments</a>
+        <a href="admin-settings.html">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="page-head">
+        <div><h1>Manage Doctors</h1><p class="meta">All doctors registered on MediBook. Add, edit or remove a doctor — every change is saved in LocalStorage.</p></div>
+      </div>
+      <p class="notice" id="page-notice" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doctor</th><th>Specialization</th><th>Location</th><th>Consultation Fee</th><th>Status</th><th></th></tr></thead>
+          <tbody id="doctors-body"></tbody>
+        </table>
+      </div>
+
+      <h2 id="doctor-form-title">Add a New Doctor</h2>
+      <div class="card card-medium">
+        <form id="doctor-form">
+          <input type="hidden" id="doctor-id-input" value="">
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="doctor-name-input">Full name</label>
+              <input type="text" id="doctor-name-input" placeholder="Adaeze Okafor">
+            </div>
+            <div class="field">
+              <label for="doctor-specialty-input">Specialty</label>
+              <input type="text" id="doctor-specialty-input" placeholder="Cardiologist">
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="doctor-location-input">Hospital / clinic</label>
+              <input type="text" id="doctor-location-input" placeholder="Lagos General Hospital">
+            </div>
+            <div class="field">
+              <label for="doctor-fee-input">Consultation fee (₦)</label>
+              <input type="number" id="doctor-fee-input" min="0" step="500" placeholder="25000">
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="doctor-experience-input">Experience</label>
+              <input type="text" id="doctor-experience-input" placeholder="12 years experience">
+            </div>
+            <div class="field">
+              <label for="doctor-email-input">Email (login account)</label>
+              <input type="email" id="doctor-email-input" placeholder="doctor@medibook.test">
+            </div>
+          </div>
+          <p class="meta">A new doctor gets a login account with the demo password (Demo123!) and a default working week, Monday to Friday, 09:00 – 16:00.</p>
+          <button class="btn btn-primary" type="submit">Save Doctor</button>
+          <button class="btn btn-outline hidden" type="button" id="doctor-form-cancel">Cancel Editing</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

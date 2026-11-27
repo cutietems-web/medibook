@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Admin — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Admin Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Admin navigation">
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-doctors.html">Manage Doctors</a>
+        <a href="admin-patients.html">Manage Patients</a>
+        <a href="admin-appointments.html">Manage Appointments</a>
+        <a href="admin-settings.html" class="active">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <h1>Settings</h1>
+      <p class="meta">Admin settings for MediBook.</p>
+      <p class="notice" id="page-notice" role="status"></p>
+      <div class="card card-narrow mb-16">
+        <h2>Demo Data</h2>
+        <p>Reset all MediBook data in this browser back to the 9 demo accounts and sample data. This deletes every account registered since, including doctors you added. You will be asked to confirm first.</p>
+        <button class="btn btn-outline" type="button" id="reset-demo-data">Reset Demo Data</button>
+      </div>
+      <div class="card card-narrow">
+        <div class="field"><label for="hospital-name">Hospital / clinic name</label><input type="text" id="hospital-name" value="Lagos General Hospital"></div>
+        <div class="field"><label for="admin-email">Admin email</label><input type="email" id="admin-email" value="admin@medibook.example"></div>
+        <div class="field"><label for="booking-hours">Booking hours</label><input type="text" id="booking-hours" value="8:00 AM – 5:00 PM, Monday to Saturday"></div>
+        <div class="field"><label><input type="checkbox" checked> Email notifications for new appointment requests</label></div>
+        <div class="field"><label><input type="checkbox" checked> Show doctor profiles on the landing page</label></div>
+        <button class="btn btn-primary" type="button" id="settings-save">Save Settings</button>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

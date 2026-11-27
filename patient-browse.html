@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Doctors — Patient — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="patient">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Patient Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Patient navigation">
+        <a href="patient-dashboard.html">Dashboard</a>
+        <a href="patient-browse.html" class="active">Browse Doctors</a>
+        <a href="patient-appointments.html">My Appointments</a>
+        <a href="patient-history.html">Appointment History</a>
+        <a href="patient-settings.html">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <h1>Browse Doctors</h1>
+      <p class="meta">Find a doctor by name or specialty, check their consultation fee, and book an appointment.</p>
+      <p class="notice" id="page-notice" role="status"></p>
+
+      <!-- Search and filter -->
+      <form class="search-bar mb-24" id="browse-search-form" role="search">
+        <input type="search" id="browse-search" placeholder="Search doctors by name, e.g. Adaeze" aria-label="Search doctors by name">
+        <select id="browse-specialty" aria-label="Filter by specialty">
+          <option value="">All specialties</option>
+        </select>
+      </form>
+
+      <div class="grid grid-3" id="browse-doctors">
+        <noscript><p>Please enable JavaScript to see the sample doctors.</p></noscript>
+      </div>
+
+      <!-- Book an appointment -->
+      <h2 id="book">Book an Appointment</h2>
+      <div class="card card-medium">
+        <form id="booking-form">
+          <div class="field">
+            <label for="book-doctor">Select doctor</label>
+            <select id="book-doctor"></select>
+            <p class="meta mt-6" id="book-doctor-info"></p>
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="book-date">Select appointment date</label>
+              <input type="date" id="book-date">
+            </div>
+            <div class="field">
+              <label for="book-time">Select available time</label>
+              <select id="book-time">
+                <option value="">Choose a doctor and date first</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="book-reason">Reason for appointment</label>
+            <input type="text" id="book-reason" placeholder="e.g. Heart check-up and blood pressure review">
+          </div>
+          <button class="btn btn-green" type="submit">Book Appointment</button>
+          <p class="notice" id="booking-notice" role="status"></p>
+        </form>
+        <div class="hidden mt-16" id="booking-confirmation"></div>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

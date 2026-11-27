@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Appointments — Admin — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Admin Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Admin navigation">
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-doctors.html">Manage Doctors</a>
+        <a href="admin-patients.html">Manage Patients</a>
+        <a href="admin-appointments.html" class="active">Manage Appointments</a>
+        <a href="admin-settings.html">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="page-head">
+        <div><h1>Manage Appointments</h1><p class="meta">All appointments on MediBook. Filter by doctor, patient or status, and view the details of any appointment.</p></div>
+      </div>
+      <p class="notice" id="page-notice" role="status"></p>
+      <form class="search-bar search-bar--spaced" onsubmit="return false;">
+        <select id="filter-doctor" aria-label="Filter appointments by doctor">
+          <option value="">All doctors</option>
+        </select>
+        <select id="filter-patient" aria-label="Filter appointments by patient">
+          <option value="">All patients</option>
+        </select>
+        <select id="filter-status" aria-label="Filter appointments by status">
+          <option value="">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+          <tbody id="appointments-body"></tbody>
+        </table>
+      </div>
+      <div class="card hidden mt-16" id="appointment-details"></div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

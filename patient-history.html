@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment History — Patient — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="patient">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Patient Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Patient navigation">
+        <a href="patient-dashboard.html">Dashboard</a>
+        <a href="patient-browse.html">Browse Doctors</a>
+        <a href="patient-appointments.html">My Appointments</a>
+        <a href="patient-history.html" class="active">Appointment History</a>
+        <a href="patient-settings.html">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <h1>Appointment History</h1>
+      <p class="meta">Your past appointments, read live from LocalStorage.</p>
+      <p class="notice" id="page-notice" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doctor</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Doctor — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="doctor">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Doctor Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Doctor navigation">
+        <a href="doctor-dashboard.html">My Profile</a>
+        <a href="doctor-dashboard.html#schedule">Appointment Schedule</a>
+        <a href="doctor-dashboard.html#slots">Available Time Slots</a>
+        <a href="doctor-dashboard.html#requests">Appointment Requests</a>
+        <a href="doctor-settings.html" class="active">Settings</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <h1>Settings</h1>
+      <p class="meta">Update your doctor profile. Changes are saved in LocalStorage and show on your dashboard and to patients.</p>
+      <p class="notice" id="page-notice" role="status"></p>
+      <div class="card card-narrow">
+        <div class="field"><label for="doctor-name">Full name</label><input type="text" id="doctor-name" value=""></div>
+        <div class="field"><label for="specialty">Specialization</label><input type="text" id="specialty" value=""></div>
+        <div class="field"><label for="fee">Consultation fee</label><input type="text" id="fee" value=""></div>
+        <div class="field"><label for="hours">Working hours</label><input type="text" id="hours" value=""></div>
+        <div class="field"><label><input type="checkbox" checked> Email me when a patient requests an appointment</label></div>
+        <div class="field"><label><input type="checkbox" checked> Show my profile to patients</label></div>
+        <button class="btn btn-primary" type="button" id="settings-save">Save Settings</button>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

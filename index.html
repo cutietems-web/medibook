@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediBook — Doctor Appointment Booking System</title>
+  <meta name="description" content="MediBook — book doctor appointments online. Find a doctor, choose a time, and manage your visits in one place.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="#search">Search Doctors</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="patient-dashboard.html">Patient Demo</a>
+        <a href="doctor-dashboard.html">Doctor Demo</a>
+        <a href="admin-dashboard.html">Admin Demo</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="login.html">Login</a>
+        <a class="btn btn-primary btn-sm" href="register.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome / hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Book a doctor appointment in minutes</h1>
+          <p class="lead">MediBook is a simple appointment system for patients, doctors and hospital administrators. Find the right doctor, see their available times, and keep track of your appointments — all in one place.</p>
+          <div class="hero-actions">
+            <a class="btn btn-green" href="login.html" data-book-appointment>Book Appointment</a>
+            <a class="btn btn-primary" href="register.html">Sign Up</a>
+            <a class="btn btn-outline" href="login.html">Login</a>
+          </div>
+          <p class="meta mt-12">Booking needs an account — if you are not logged in, Book Appointment takes you to the login page first.</p>
+          <div class="stat-row">
+            <div class="stat"><strong>12+</strong><span>Doctors</span></div>
+            <div class="stat"><strong>248</strong><span>Patients</span></div>
+            <div class="stat"><strong>86</strong><span>Appointments</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Today at a glance</h3>
+          <p class="meta">Sample data for the Phase 1 preview.</p>
+          <p><strong>Next available:</strong> Dr. Adaeze Okafor — Cardiology, 10:00 AM</p>
+          <p><strong>Most booked:</strong> General Physician — 18 appointments this week</p>
+          <p><strong>Open now:</strong> 6 doctors available today</p>
+          <a class="btn btn-primary btn-block" href="login.html" data-book-appointment>Book Appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search doctors -->
+    <section class="section section-alt" id="search">
+      <div class="container">
+        <h2 class="section-title">Search doctors</h2>
+        <p class="section-sub">Search by name or specialty. Results update as you type.</p>
+        <form id="doctor-search-form" class="search-bar" role="search">
+          <input type="search" id="doctor-search" placeholder="Search by doctor name or specialty, e.g. Cardiology" aria-label="Search doctors">
+          <select id="specialty-filter" aria-label="Filter by specialty">
+            <option value="">All specialties</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="grid grid-3 mt-24" id="search-results">
+          <noscript><p>Please enable JavaScript to search doctors.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured doctors -->
+    <section class="section" id="doctors">
+      <div class="container">
+        <h2 class="section-title">Featured doctors</h2>
+        <p class="section-sub">A few of the doctors available on MediBook. Full profiles are shown on the doctor pages.</p>
+        <div class="grid grid-3" id="doctor-grid">
+          <noscript><p>Please enable JavaScript to see the sample doctors.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About MediBook</h2>
+        <p class="section-sub">A school assignment project that will grow into a real appointment system.</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>For patients</h3>
+            <p>Find a doctor by specialty, view their profile and available times, and keep all your appointments in one place.</p>
+          </div>
+          <div class="card">
+            <h3>For doctors and admins</h3>
+            <p>Doctors manage their schedule, time slots and appointment requests. Admins manage doctors, patients and appointments across the system.</p>
+          </div>
+        </div>
+        <p class="meta mt-16">MediBook is a frontend school assignment. Your data is stored in this browser with LocalStorage, so it stays available after a refresh. Login, registration, booking and all three dashboards are built in.</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How MediBook works</h2>
+        <p class="section-sub">Three simple steps — no paperwork, no phone queues.</p>
+        <div class="grid grid-3 steps">
+          <div class="card step"><h3>1. Create an account</h3><p>Sign up as a patient, doctor or admin, then log in to your dashboard.</p></div>
+          <div class="card step"><h3>2. Find a doctor</h3><p>Browse doctors by specialty, check their profile and available time slots.</p></div>
+          <div class="card step"><h3>3. Book and attend</h3><p>Choose a date and time, and see your appointment in My Appointments.</p></div>
+        </div>
+        <p class="notice" id="page-notice" role="status"></p>
+      </div>
+    </section>
+    <!-- Services -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <h2 class="section-title">Our services</h2>
+        <p class="section-sub">Care for the whole family, from routine check-ups to specialist visits.</p>
+        <div class="grid grid-3">
+          <div class="card"><h3>General Consultation</h3><p>Everyday health concerns, check-ups and advice from a general physician.</p></div>
+          <div class="card"><h3>Cardiology</h3><p>Heart health, blood pressure checks and cardiac screening.</p></div>
+          <div class="card"><h3>Paediatrics</h3><p>Care for children and babies, from immunisation to common illnesses.</p></div>
+          <div class="card"><h3>Dermatology</h3><p>Skin, hair and nail care, rashes and long-term skin conditions.</p></div>
+          <div class="card"><h3>Gynaecology</h3><p>Women's health, routine screening and pregnancy-related care.</p></div>
+          <div class="card"><h3>Orthopaedics</h3><p>Bones, joints and muscles — injuries, pain and movement problems.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <strong>MediBook</strong> — Doctor Appointment Booking System<br>
+        <span>12 Hospital Road, Ikeja, Lagos, Nigeria</span>
+      </div>
+      <div>
+        <strong>Contact us</strong><br>
+        Phone: +234 800 000 0000<br>
+        Email: hello@medibook.example<br>
+        Hours: Mon – Sat, 8:00 AM – 5:00 PM
+      </div>
+      <div>
+        <a href="index.html">Home</a> · <a href="login.html">Login</a> · <a href="register.html">Sign Up</a><br>
+        <span>Phase 1 · Frontend structure and design</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

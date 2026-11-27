@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard — MediBook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="patient">
+
+  <div class="dashboard">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Medi<span>Book</span></a>
+      <p class="who">Patient Dashboard<br><span id="current-user">Signed in</span></p>
+      <nav aria-label="Patient navigation">
+        <a href="patient-dashboard.html" class="active">Dashboard</a>
+        <a href="patient-browse.html">Browse Doctors</a>
+        <a href="patient-appointments.html">My Appointments</a>
+        <a href="patient-history.html">Appointment History</a>
+        <a href="patient-settings.html">Settings</a>
+        <a href="patient-dashboard.html#profile">My Profile</a>
+        <a href="index.html">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" data-logout>Log Out</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <!-- Welcome -->
+      <section id="welcome">
+        <div class="page-head">
+          <div>
+            <h1 id="patient-welcome">Welcome back</h1>
+            <p class="meta">Find a doctor, book a visit, and keep track of your appointments.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#browse">Find a Doctor</a>
+        </div>
+        <p class="notice" id="page-notice" role="status"></p>
+
+        <div class="overview" aria-label="Patient overview">
+          <div class="card"><div class="num" id="count-upcoming">0</div><div class="label">Upcoming Appointments</div></div>
+          <div class="card green"><div class="num" id="count-past">0</div><div class="label">Past Appointments</div></div>
+          <div class="card"><div class="num" id="count-doctors">0</div><div class="label">Doctors Available</div></div>
+          <div class="card green"><div class="num">4.9</div><div class="label">Last Visit Rating</div></div>
+        </div>
+      </section>
+
+      <!-- Patient profile -->
+      <h2 id="profile">My Profile</h2>
+      <section class="card profile-card">
+        <div class="avatar green">TF</div>
+        <div>
+          <h3 class="mt-0 mb-0" id="patient-name">—</h3>
+          <p class="meta">Patient · Member since Nov 2026</p>
+          <p><strong>Email:</strong> <span id="patient-email">—</span><br>
+          <strong>Phone:</strong> <span id="patient-phone">—</span><br>
+          <strong>Date of birth:</strong> 14 March 1998 · <strong>Blood group:</strong> O+</p>
+          <a class="btn btn-outline btn-sm" href="patient-settings.html">Edit Profile</a>
+        </div>
+      </section>
+
+      <!-- Browse doctors -->
+      <h2 id="browse">Browse Doctors</h2>
+      <p class="meta">Search by name or specialty, then book an appointment with the doctor of your choice.</p>
+      <div class="grid grid-3" id="browse-doctors">
+        <noscript><p>Please enable JavaScript to see the sample doctors.</p></noscript>
+      </div>
+
+      <!-- My appointments -->
+      <h2 id="my-appointments">My Appointments</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+          <tbody id="my-appointments-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Appointment history -->
+      <h2 id="history">Appointment History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doctor</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/patient.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
